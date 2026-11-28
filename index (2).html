@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b24"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><title>DLS Tournament BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b24;--ln:#23439e;--bl:#2d7bff;--gd:#ffc933;--rd:#e4262c;--gr:#3ddc84;--tx:#f3f6ff;--mu:#93a6da}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(70% 26% at 6% 0,#2d7bff66,transparent 70%),radial-gradient(70% 26% at 94% 0,#2d7bff66,transparent 70%),radial-gradient(50% 18% at 50% 0,#ffc93326,transparent 70%),linear-gradient(#08153f,#050b24 45%);background-color:var(--bg);background-repeat:no-repeat;color:var(--tx);font:15px/1.55 "Noto Sans Bengali",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh}
+.w{max-width:520px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 0;background:#050b24d9;backdrop-filter:blur(10px)}
+header img{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 2px var(--bl),0 0 16px #2d7bffaa}
+header b{flex:1;font-size:17px;font-weight:800;letter-spacing:.2px}
+.chip{background:linear-gradient(135deg,#ffc93333,#ffc93311);border:1px solid var(--gd);color:var(--gd);border-radius:20px;padding:4px 14px;font-weight:800}
+.hero{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:6px 0 14px;padding:16px;border-radius:18px;border:1px solid #ffc93355;background:linear-gradient(120deg,#1d45b8,#0b1f66 55%,#7a1822);box-shadow:0 8px 26px #2d7bff33}
+.hero b{display:block;font-size:19px;font-weight:800}.hero span{font-size:13px;color:#cdd9ff}
+.hero svg{width:54px;height:54px;color:var(--gd);flex:none;filter:drop-shadow(0 0 10px #ffc933aa)}
+.cd{background:linear-gradient(160deg,#122657,#0a1538);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 6px 20px #0006}
+.mc.open{border-left:4px solid var(--gd)}.mc.done,.mc.cancelled{opacity:.82}
+.cd h3{font-size:16px;font-weight:800}
+.tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pill{font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;white-space:nowrap}
+.po{background:#3ddc8422;color:var(--gr)}.pd{background:#ffc93322;color:var(--gd)}.pc{background:#e4262c26;color:#ff7b80}
+.st{display:flex;gap:8px;margin:10px 0 8px}
+.st div{flex:1;background:#07112e;border:1px solid #162b6e;border-radius:12px;padding:7px 9px;font-size:12px;color:var(--mu)}
+.st b{display:block;font-size:17px;color:var(--tx)}
+.st .p{background:linear-gradient(135deg,#ffc93333,#ffc9330d);border-color:#ffc93388}.st .p b{color:var(--gd);font-size:22px}
+.bar{height:7px;background:#07112e;border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--gd));border-radius:4px}
+button,input,select{font:inherit;color:var(--tx)}
+.b{width:100%;border:0;border-radius:12px;padding:12px;background:linear-gradient(180deg,#4a90ff,#2166e0);box-shadow:0 4px 14px #2d7bff66;font-weight:800;margin-top:6px}
+.b.g{background:linear-gradient(180deg,#ffd75a,#f0a800);color:#2a1a00;box-shadow:0 4px 14px #ffc93355}
+.b.r{background:linear-gradient(180deg,#f0474d,#c01a20);box-shadow:0 4px 14px #e4262c55}
+.b.o{background:none;border:1px solid var(--ln);color:var(--mu);box-shadow:none}
+.b.s{width:auto;padding:8px 16px;margin:6px 8px 0 0}
+input,select{width:100%;background:#07112e;border:1px solid var(--ln);border-radius:10px;padding:11px;margin:4px 0 8px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gd);outline-offset:1px}
+label{font-size:13px;color:var(--mu)}
+.mu{color:var(--mu);font-size:13px}.tag{text-align:center;color:var(--mu);padding:8px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #162b6e}
+.row:first-of-type{border-top:0}
+.ok{color:var(--gr)}.no{color:#ff7b80}.wt{color:var(--gd)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#070f2cf2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--mu);font-size:12px;font-weight:600}
+nav button.on{color:var(--gd);box-shadow:inset 0 3px var(--gd)}
+nav svg{width:23px;height:23px;display:block;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#md{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:6}
+#md.on{display:flex}
+.sh{background:linear-gradient(160deg,#122657,#0a1538);border-top:2px solid var(--gd);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
+#t{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;padding:9px 16px;border-radius:20px;opacity:0;transition:.2s;z-index:9;pointer-events:none;max-width:90%;text-align:center}
+#t.on{opacity:1;transform:translateX(-50%)}
+.au{text-align:center;padding-top:34px}
+.au img{width:180px;border-radius:50%;box-shadow:0 0 0 3px var(--bl),0 0 44px #2d7bffcc;animation:gl 3.2s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 0 3px var(--gd),0 0 64px #ffc933aa}}
+.au h1{font-size:24px;font-weight:800;margin:16px 0 2px}.au p.mu{margin-bottom:16px}.au .cd{text-align:left}
+.ln{background:none;border:0;color:#6fa6ff;padding:8px;font-weight:600;width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="app" class="w"></div><div id="md"></div><div id="t"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== এখানে নিজের তথ্য বসান ===== */
+const FB={apiKey:"AIzaSyC36qr7_cVoks_6jsuPcFeFMZ3AFitYojQ",authDomain:"dls-tournament-bd-e6ded.firebaseapp.com",projectId:"dls-tournament-bd-e6ded",storageBucket:"dls-tournament-bd-e6ded.firebasestorage.app",messagingSenderId:"603461578075",appId:"1:603461578075:web:1cb233c62b001a2b3abe7e"};
+const ADMIN="522gf52uid@gmail.com";  // অ্যাডমিনের ইমেইল
+const BKASH="01786139482",NAGAD="01349701784"; // টাকা গ্রহণের নম্বর
+/* ================================== */
+firebase.initializeApp(FB);
+const auth=firebase.auth(),db=firebase.firestore(),inc=firebase.firestore.FieldValue.increment;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),tk=n=>"৳"+bn(n);
+let U=null,me=null,tab="m",taps=0,mode="in",matches=[],joins=[],reqs=[],unsub=[];
+const isA=()=>U&&U.email==ADMIN;
+const CUP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.3A6 6 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6 6 0 0 1 7.3 12H7a4 4 0 0 1-4-4V5h3V3zM5 7v1a2 2 0 0 0 1.2 1.8A6 6 0 0 1 6 8V7H5zm14 0h-1v1a6 6 0 0 1-.2 1.8A2 2 0 0 0 19 8V7z"/></svg>';
+const IC={m:'<path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>',w:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5v3h-5a1.5 1.5 0 0 1 0-3z"/>',h:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',p:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',a:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'};
+function toast(t){const e=$("#t");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2800)}
+function modal(h){$("#md").innerHTML=`<div class="sh">${h}</div>`;$("#md").classList.add("on")}
+function closeM(){$("#md").classList.remove("on")}
+$("#md").onclick=e=>{if(e.target.id=="md")closeM()};
+const cnt=id=>joins.filter(j=>j.mid==id).length;
+const mt=id=>matches.find(m=>m.id==id);
+const snap=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+
+auth.onAuthStateChanged(u=>{
+  unsub.forEach(f=>f());unsub=[];U=u;me=null;
+  if(!u){render(true);return}
+  const c=db.collection.bind(db);
+  unsub.push(c("users").doc(u.uid).onSnapshot(s=>{me=s.data()||null;render()}));
+  unsub.push(c("matches").orderBy("at","desc").onSnapshot(s=>{matches=snap(s);render()}));
+  unsub.push(c("joins").onSnapshot(s=>{joins=snap(s);render()}));
+  const q=isA()?c("requests"):c("requests").where("uid","==",u.uid);
+  unsub.push(q.onSnapshot(s=>{reqs=snap(s).sort((a,b)=>b.at-a.at);render()}));
+});
+
+function render(force){
+  const a=document.activeElement;
+  if(!force&&a&&/INPUT|SELECT/.test(a.tagName)&&$("#app").contains(a))return;
+  const app=$("#app");
+  if(!U){app.innerHTML=authView();return}
+  if(!me){app.innerHTML=`<p class="tag" style="padding-top:80px">লোড হচ্ছে…</p>`;return}
+  const v={m:mView,w:wView,h:hView,p:pView,a:aView}[tab]();
+  app.innerHTML=`<header><img src="logo.jpg" alt="DLS Tournament BD" onclick="logoTap()"><b>DLS Tournament BD</b><span class="chip">${tk(me.balance)}</span></header>${v}
+  <nav>${[["m","ম্যাচ"],["w","ওয়ালেট"],["h","হিস্টোরি"],["p","প্রোফাইল"]].concat(tab=="a"?[["a","অ্যাডমিন"]]:[]).map(x=>`<button class="${tab==x[0]?"on":""}" onclick="go('${x[0]}')"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg>${x[1]}</button>`).join("")}</nav>`;
+}
+function go(t){tab=t;render(true);scrollTo(0,0)}
+function logoTap(){if(++taps>=5){taps=0;if(isA())go("a")}setTimeout(()=>taps=0,2500)}
+
+/* ---- লগইন ---- */
+function authView(){return `<div class="au"><img src="logo.jpg" alt="DLS Tournament BD"><h1>DLS Tournament BD</h1><p class="mu">১ বনাম ১ DLS টুর্নামেন্ট</p><div class="cd">
+${mode=="up"?`<label>আপনার নাম</label><input id="n" autocomplete="name">`:""}
+<label>ইমেইল</label><input id="e" type="email" autocomplete="email"><label>পাসওয়ার্ড</label><input id="p" type="password" autocomplete="${mode=="up"?"new-password":"current-password"}">
+<button class="b" onclick="doAuth()">${mode=="up"?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button>
+<button class="ln" onclick="mode='${mode=="up"?"in":"up"}';render(true)">${mode=="up"?"আগে থেকেই অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন"}</button></div></div>`}
+async function doAuth(){
+  const e=$("#e").value.trim(),p=$("#p").value;
+  try{
+    if(mode=="up"){const n=$("#n").value.trim();if(!n)return toast("নাম লিখুন");
+      const c=await auth.createUserWithEmailAndPassword(e,p);
+      await db.collection("users").doc(c.user.uid).set({name:n,email:e,balance:0})}
+    else await auth.signInWithEmailAndPassword(e,p)
+  }catch(x){toast(x.code=="auth/weak-password"?"পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন":x.code=="auth/email-already-in-use"?"এই ইমেইলে অ্যাকাউন্ট আছে, লগইন করুন":"ইমেইল বা পাসওয়ার্ড ঠিক নেই")}
+}
+
+/* ---- ম্যাচ ---- */
+function mView(){const o=matches.filter(m=>m.status=="open").length;
+  return `<div class="hero"><div><b>ট্রফি জিততে প্রস্তুত?</b><span>${o?bn(o)+"টি ম্যাচে এখন জয়েন করা যাচ্ছে":"নতুন ম্যাচ আসছে, একটু পরে দেখুন"}</span></div>${CUP}</div>`+(matches.length?matches.map(mCard).join(""):`<p class="tag">এখনো কোনো ম্যাচ নেই।</p>`)}
+function mCard(m){
+  const c=cnt(m.id),mine=joins.some(j=>j.mid==m.id&&j.uid==U.uid);
+  const pl={open:["জয়েন চলছে","po"],done:["শেষ","pd"],cancelled:["বাতিল","pc"]}[m.status]||["","po"];
+  const act=m.status=="done"?`<div class="tag wt">বিজয়ী: ${esc(m.winName)}</div>`:m.status=="cancelled"?`<div class="tag">ম্যাচ বাতিল, ফি ফেরত দেওয়া হয়েছে</div>`:
+    mine?`<button class="b o" disabled>আপনি জয়েন করেছেন</button>`:c>=m.slots?`<button class="b o" disabled>স্লট পূর্ণ</button>`:
+    `<button class="b" onclick="joinForm('${m.id}')">জয়েন করুন, ${tk(m.fee)}</button>`;
+  return `<div class="cd mc ${m.status}"><div class="tp"><h3>${esc(m.title)}</h3><span class="pill ${pl[1]}">${pl[0]}</span></div><div class="mu">${esc(String(m.time).replace("T"," "))}</div>
+  <div class="st"><div>এন্ট্রি ফি<b>${tk(m.fee)}</b></div><div class="p">প্রাইজ<b>${tk(m.prize)}</b></div><div>স্লট<b>${bn(c)}/${bn(m.slots)}</b></div></div>
+  <div class="bar"><i style="width:${Math.min(100,c/m.slots*100)}%"></i></div>${act}</div>`}
+function joinForm(id){const m=mt(id);
+  modal(`<h3>${esc(m.title)}</h3><p class="mu" style="margin:4px 0 10px">এন্ট্রি ফি ${tk(m.fee)} আপনার ওয়ালেট থেকে কাটা হবে।</p><label>আপনার DLS টিম / গেম আইডি</label><input id="jd" maxlength="40"><button class="b" onclick="doJoin('${id}')">নিশ্চিত করুন</button>`)}
+async function doJoin(id){
+  const m=mt(id),d=$("#jd").value.trim();
+  if(!d)return toast("DLS আইডি লিখুন");
+  if(m.status!="open"||cnt(id)>=m.slots)return toast("এই ম্যাচে আর জয়েন করা যাবে না");
+  if(joins.some(j=>j.mid==id&&j.uid==U.uid))return toast("আপনি আগেই জয়েন করেছেন");
+  if(me.balance<m.fee)return toast("ওয়ালেটে টাকা কম। আগে টাকা যোগ করুন");
+  const b=db.batch();
+  b.update(db.collection("users").doc(U.uid),{balance:inc(-m.fee)});
+  b.set(db.collection("joins").doc(),{mid:id,uid:U.uid,name:me.name,dls:d,fee:m.fee,at:Date.now()});
+  try{await b.commit();closeM();toast("জয়েন সম্পন্ন হয়েছে")}catch(e){toast("হয়নি, আবার চেষ্টা করুন")}
+}
+
+/* ---- ওয়ালেট ---- */
+function wView(){return `<div class="cd"><h3>টাকা যোগ করুন</h3><p class="mu">প্রথমে সেন্ড মানি করুন: bKash <b class="wt">${BKASH}</b> বা Nagad <b class="wt">${NAGAD}</b>। তারপর নিচের ঘর পূরণ করুন।</p>
+<label>টাকার পরিমাণ</label><input id="da" type="number" inputmode="numeric"><label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="dn" inputmode="numeric"><label>TrxID</label><input id="dt">
+<button class="b g" onclick="reqDep()">রিকোয়েস্ট পাঠান</button></div>
+<div class="cd"><h3>টাকা তুলুন</h3><label>টাকার পরিমাণ</label><input id="wa" type="number" inputmode="numeric"><label>bKash/Nagad নম্বর</label><input id="wn" inputmode="numeric">
+<button class="b o" onclick="reqWd()">উত্তোলনের রিকোয়েস্ট</button></div>`}
+async function reqDep(){
+  const a=+$("#da").value,n=$("#dn").value.trim(),t=$("#dt").value.trim();
+  if(!(a>0)||!n||!t)return toast("সব ঘর পূরণ করুন");
+  await db.collection("requests").add({uid:U.uid,name:me.name,type:"dep",amount:a,num:n,trx:t,status:"pending",at:Date.now()});
+  ["da","dn","dt"].forEach(i=>$("#"+i).value="");toast("রিকোয়েস্ট গেছে। অ্যাডমিন যাচাই করে টাকা যোগ করবেন")}
+async function reqWd(){
+  const a=+$("#wa").value,n=$("#wn").value.trim();
+  if(!(a>0)||!n)return toast("সব ঘর পূরণ করুন");
+  if(a>me.balance)return toast("ওয়ালেটে এত টাকা নেই");
+  const b=db.batch();
+  b.update(db.collection("users").doc(U.uid),{balance:inc(-a)});
+  b.set(db.collection("requests").doc(),{uid:U.uid,name:me.name,type:"wd",amount:a,num:n,status:"pending",at:Date.now()});
+  await b.commit();["wa","wn"].forEach(i=>$("#"+i).value="");toast("উত্তোলনের রিকোয়েস্ট গেছে")}
+
+/* ---- হিস্টোরি ও প্রোফাইল ---- */
+const RS={pending:["অপেক্ষমান","wt"],ok:["সম্পন্ন","ok"],no:["বাতিল","no"]};
+function hView(){
+  const mj=joins.filter(j=>j.uid==U.uid).sort((a,b)=>b.at-a.at);
+  const r=x=>{const m=mt(x.mid);if(!m)return["",""];
+    return m.status=="done"?(m.winUid==U.uid?["জিতেছেন","ok"]:["হেরেছেন","no"]):m.status=="cancelled"?["বাতিল, ফেরত","mu"]:["চলমান","wt"]};
+  return `<div class="cd"><h3>আমার ম্যাচ</h3>${mj.length?mj.map(j=>{const m=mt(j.mid),s=r(j);return `<div class="row"><span>${esc(m?m.title:"ম্যাচ")}<br><span class="mu">${esc(j.dls)}</span></span><b class="${s[1]}">${s[0]}</b></div>`}).join(""):`<p class="mu">এখনো কোনো ম্যাচে জয়েন করেননি।</p>`}</div>
+  <div class="cd"><h3>ওয়ালেট লেনদেন</h3>${reqs.length?reqs.map(x=>`<div class="row"><span>${x.type=="dep"?"যোগ":"উত্তোলন"}, ${tk(x.amount)}</span><b class="${RS[x.status][1]}">${RS[x.status][0]}</b></div>`).join(""):`<p class="mu">কোনো লেনদেন নেই।</p>`}</div>`}
+function pView(){return `<div class="cd"><h3>${esc(me.name)}</h3><p class="mu">${esc(me.email)}</p><p style="margin:10px 0">ব্যালেন্স: <b class="wt">${tk(me.balance)}</b></p>
+<button class="b o" onclick="auth.signOut()">লগআউট</button></div>`}
+
+/* ---- অ্যাডমিন ---- */
+function aView(){
+  if(!isA())return "";
+  const open=matches.filter(m=>m.status=="open"),pend=reqs.filter(r=>r.status=="pending");
+  return `<div class="cd"><h3>নতুন ম্যাচ</h3><label>ম্যাচের নাম</label><input id="a1"><label>এন্ট্রি ফি</label><input id="a2" type="number" inputmode="numeric"><label>প্রাইজ</label><input id="a3" type="number" inputmode="numeric"><label>মোট স্লট</label><input id="a4" type="number" inputmode="numeric"><label>সময়</label><input id="a5" type="datetime-local"><button class="b g" onclick="addMatch()">ম্যাচ যোগ করুন</button></div>
+  <div class="cd"><h3>চলমান ম্যাচ</h3>${open.length?open.map(m=>{const js=joins.filter(j=>j.mid==m.id);return `<div class="row" style="display:block"><b>${esc(m.title)}</b> <span class="mu">${bn(js.length)}/${bn(m.slots)} জন</span>
+  ${js.length>1?`<select id="w${m.id}">${js.map(j=>`<option value="${j.id}">${esc(j.dls)} (${esc(j.name)})</option>`).join("")}</select><button class="b g s" onclick="setWin('${m.id}')">বিজয়ী ঘোষণা</button>`:`<p class="mu">কমপক্ষে ২ জন না হলে বিজয়ী দেওয়া যাবে না।</p>`}
+  <button class="b r s" onclick="cancelM('${m.id}')">বাতিল ও ফেরত</button></div>`}).join(""):`<p class="mu">কোনো চলমান ম্যাচ নেই।</p>`}</div>
+  <div class="cd"><h3>অপেক্ষমান রিকোয়েস্ট</h3>${pend.length?pend.map(r=>`<div class="row" style="display:block"><b>${r.type=="dep"?"যোগ":"উত্তোলন"}: ${tk(r.amount)}</b> <span class="mu">${esc(r.name)}</span><br><span class="mu">${esc(r.num)} ${r.trx?"| "+esc(r.trx):""}</span><br>
+  <button class="b g s" onclick="reqAct('${r.id}',1)">অনুমোদন</button><button class="b r s" onclick="reqAct('${r.id}',0)">বাতিল</button></div>`).join(""):`<p class="mu">কোনো রিকোয়েস্ট নেই।</p>`}</div>`}
+async function addMatch(){
+  const g=i=>$("#"+i).value.trim(),m={title:g("a1"),fee:+g("a2"),prize:+g("a3"),slots:+g("a4"),time:g("a5"),status:"open",at:Date.now()};
+  if(!m.title||g("a2")===""||!(m.prize>0)||!(m.slots>=2)||!m.time)return toast("সব ঘর ঠিকভাবে পূরণ করুন (স্লট কমপক্ষে ২)");
+  await db.collection("matches").add(m);["a1","a2","a3","a4","a5"].forEach(i=>$("#"+i).value="");toast("ম্যাচ যোগ হয়েছে");render(true)}
+async function setWin(id){
+  const m=mt(id),j=joins.find(x=>x.id==$("#w"+id).value);
+  if(!j||joins.filter(x=>x.mid==id).length<2)return toast("কমপক্ষে ২ জন লাগবে");
+  if(!confirm(j.dls+" কে বিজয়ী করবেন? প্রাইজ ওয়ালেটে যাবে।"))return;
+  const b=db.batch();
+  b.update(db.collection("matches").doc(id),{status:"done",winUid:j.uid,winName:j.dls});
+  b.update(db.collection("users").doc(j.uid),{balance:inc(m.prize)});
+  await b.commit();toast("বিজয়ী ঘোষণা হয়েছে")}
+async function cancelM(id){
+  if(!confirm("ম্যাচ বাতিল করে সবাইকে এন্ট্রি ফি ফেরত দেবেন?"))return;
+  const b=db.batch();
+  b.update(db.collection("matches").doc(id),{status:"cancelled"});
+  joins.filter(j=>j.mid==id).forEach(j=>b.update(db.collection("users").doc(j.uid),{balance:inc(j.fee)}));
+  await b.commit();toast("ম্যাচ বাতিল ও ফি ফেরত হয়েছে")}
+async function reqAct(id,ok){
+  const r=reqs.find(x=>x.id==id),b=db.batch();
+  b.update(db.collection("requests").doc(id),{status:ok?"ok":"no"});
+  if((r.type=="dep"&&ok)||(r.type=="wd"&&!ok))b.update(db.collection("users").doc(r.uid),{balance:inc(r.amount)});
+  await b.commit();toast(ok?"অনুমোদিত":"বাতিল হয়েছে")}
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
